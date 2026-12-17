@@ -1,0 +1,5 @@
+{# Suppression = formulaire POST avec jeton CSRF (jamais un simple lien) #}
+<form method="post" action="{{ path('app_admin_reservation_delete', {'id': reservation.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cet élément ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ reservation.id) }}">
+    <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Supprimer</button>
+</form>

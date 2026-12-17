@@ -1,0 +1,67 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Réservations{% endblock %}
+{% block page_heading %}Réservations{% endblock %}
+
+{% block body %}
+    <div class="mb-3">
+        <a class="btn btn-red" href="{{ path('app_admin_reservation_new') }}"><i class="fas fa-plus"></i> Nouvelle réservation</a>
+
+        {# Filtre par statut #}
+        <div class="btn-group float-right">
+            <a class="btn btn-sm {{ statutActif is null ? 'btn-dark' : 'btn-outline-dark' }}" href="{{ path('app_admin_reservation_index') }}">Toutes</a>
+            {% for libelle, valeur in constant('App\\Entity\\Reservation::STATUTS') %}
+                <a class="btn btn-sm {{ statutActif == valeur ? 'btn-dark' : 'btn-outline-dark' }}" href="{{ path('app_admin_reservation_index', {statut: valeur}) }}">{{ libelle }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Client</th>
+                <th>Équipement</th>
+                <th>Du</th>
+                <th>Au</th>
+                <th>Total</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation.id }}</td>
+                <td>{{ reservation.user }}</td>
+                <td>{{ reservation.equipement.nom }}</td>
+                <td>{{ reservation.dateDebut|date('d/m/Y') }}</td>
+                <td>{{ reservation.dateFin|date('d/m/Y') }}</td>
+                <td>{{ reservation.prixTotal|number_format(2, ',', ' ') }} DT</td>
+                <td><span class="statut statut-{{ reservation.statut }}">{{ reservation.statutLibelle }}</span></td>
+                <td class="actions" style="white-space: nowrap">
+                    {# Boutons rapides : POST + jeton CSRF #}
+                    {% if reservation.statut == 'en_attente' %}
+                        <form method="post" action="{{ path('app_admin_reservation_statut', {'id': reservation.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('statut' ~ reservation.id) }}">
+                            <input type="hidden" name="statut" value="confirmee">
+                            <button class="btn btn-sm btn-success" title="Confirmer"><i class="fas fa-check"></i></button>
+                        </form>
+                    {% endif %}
+                    {% if reservation.statut != 'annulee' %}
+                        <form method="post" action="{{ path('app_admin_reservation_statut', {'id': reservation.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('statut' ~ reservation.id) }}">
+                            <input type="hidden" name="statut" value="annulee">
+                            <button class="btn btn-sm btn-secondary" title="Annuler"><i class="fas fa-times"></i></button>
+                        </form>
+                    {% endif %}
+                    <a class="btn btn-sm btn-outline-dark" href="{{ path('app_admin_reservation_show', {'id': reservation.id}) }}"><i class="fas fa-eye"></i></a>
+                    <a class="btn btn-sm btn-outline-dark" href="{{ path('app_admin_reservation_edit', {'id': reservation.id}) }}"><i class="fas fa-edit"></i></a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="text-center">Aucune réservation.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

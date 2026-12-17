@@ -1,0 +1,23 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Réservation{% endblock %}
+{% block page_heading %}Réservation n°{{ reservation.id }}{% endblock %}
+
+{% block body %}
+    <table class="table">
+        <tbody>
+            <tr><th style="width:200px">Client</th><td><a href="{{ path('app_admin_user_show', {'id': reservation.user.id}) }}">{{ reservation.user }}</a> ({{ reservation.user.email }} - {{ reservation.user.telephone }})</td></tr>
+            <tr><th>Équipement</th><td><a href="{{ path('app_admin_equipement_show', {'id': reservation.equipement.id}) }}">{{ reservation.equipement.nom }}</a></td></tr>
+            <tr><th>Du</th><td>{{ reservation.dateDebut|date('d/m/Y') }}</td></tr>
+            <tr><th>Au</th><td>{{ reservation.dateFin|date('d/m/Y') }}</td></tr>
+            <tr><th>Nombre de jours</th><td>{{ reservation.nombreJours }}</td></tr>
+            <tr><th>Prix total</th><td>{{ reservation.prixTotal|number_format(2, ',', ' ') }} DT</td></tr>
+            <tr><th>Statut</th><td><span class="statut statut-{{ reservation.statut }}">{{ reservation.statutLibelle }}</span></td></tr>
+            <tr><th>Créée le</th><td>{{ reservation.createdAt|date('d/m/Y à H:i') }}</td></tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-outline-dark" href="{{ path('app_admin_reservation_index') }}">&larr; Retour</a>
+    <a class="btn btn-red" href="{{ path('app_admin_reservation_edit', {'id': reservation.id}) }}"><i class="fas fa-edit"></i> Modifier</a>
+    <div class="float-right">{{ include('admin/reservation/_delete_form.html.twig') }}</div>
+{% endblock %}

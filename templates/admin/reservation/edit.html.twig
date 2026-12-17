@@ -1,0 +1,14 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Modifier la réservation{% endblock %}
+{% block page_heading %}Modifier la réservation n°{{ reservation.id }}{% endblock %}
+
+{% block body %}
+    <p class="text-muted">Le prix total est recalculé automatiquement (nombre de jours × prix par jour).</p>
+    {{ include('admin/reservation/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <div class="mt-3">
+        <a href="{{ path('app_admin_reservation_index') }}">&larr; Retour à la liste</a>
+        <div class="float-right">{{ include('admin/reservation/_delete_form.html.twig') }}</div>
+    </div>
+{% endblock %}
