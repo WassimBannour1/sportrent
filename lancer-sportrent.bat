@@ -121,8 +121,9 @@ echo.
 echo  ==========================================
 echo   Le site est pret : %URL%
 echo.
-echo   Compte admin  : admin@sportrent.tn  / Admin1234
-echo   Compte client : client@sportrent.tn / Client1234
+echo   Compte admin  : admin@gmail.com  / admin123
+echo   Compte client : wissem@gmail.com / wissem123
+echo   Compte client : ahmed@gmail.com  / ahmed123
 echo  ==========================================
 echo.
 echo  Laissez cette fenetre ouverte pendant la demo.

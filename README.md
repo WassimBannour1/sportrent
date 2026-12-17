@@ -48,9 +48,9 @@ Puis ouvrir **http://127.0.0.1:9600**
 
 | Rôle    | Email               | Mot de passe |
 |---------|---------------------|--------------|
-| Admin   | admin@sportrent.tn  | Admin1234    |
-| Client  | client@sportrent.tn | Client1234   |
-| Client  | sara@sportrent.tn   | Client1234   |
+| Admin   | admin@gmail.com     | admin123     |
+| Client  | wissem@gmail.com    | wissem123    |
+| Client  | ahmed@gmail.com     | ahmed123     |
 
 ---
 

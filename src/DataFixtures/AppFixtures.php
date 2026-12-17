@@ -28,19 +28,19 @@ class AppFixtures extends Fixture
     {
         // ---------- Utilisateurs ----------
         $admin = new User();
-        $admin->setEmail('admin@sportrent.tn')
+        $admin->setEmail('admin@gmail.com')
             ->setPrenom('Admin')
             ->setNom('SportRent')
             ->setTelephone('70000000')
             ->setRoles(['ROLE_ADMIN']);
-        $admin->setPassword($this->hasher->hashPassword($admin, 'Admin1234'));
+        $admin->setPassword($this->hasher->hashPassword($admin, 'admin123'));
         $manager->persist($admin);
 
         $clients = [];
-        foreach ([['client@sportrent.tn', 'Ali', 'Ben Salah', '22123456'], ['sara@sportrent.tn', 'Sara', 'Trabelsi', '98765432']] as [$email, $prenom, $nom, $tel]) {
+        foreach ([['wissem@gmail.com', 'Wissem', 'Ben Salah', '22123456', 'wissem123'], ['ahmed@gmail.com', 'Ahmed', 'Trabelsi', '98765432', 'ahmed123']] as [$email, $prenom, $nom, $tel, $motDePasse]) {
             $client = new User();
             $client->setEmail($email)->setPrenom($prenom)->setNom($nom)->setTelephone($tel);
-            $client->setPassword($this->hasher->hashPassword($client, 'Client1234'));
+            $client->setPassword($this->hasher->hashPassword($client, $motDePasse));
             $manager->persist($client);
             $clients[] = $client;
         }
