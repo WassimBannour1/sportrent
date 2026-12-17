@@ -289,7 +289,10 @@
                     <h2>Prêt pour votre prochaine <span class="sr-grad-text">aventure</span> ?</h2>
                     <p>Créez votre compte gratuitement et réservez votre matériel en quelques clics.</p>
                     <div class="sr-hero-actions">
-                        {% if app.user %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a class="sr-btn sr-btn-primary" href="{{ path('app_admin_dashboard') }}">Tableau de bord <i class="fas fa-arrow-right"></i></a>
+                            <a class="sr-btn sr-btn-ghost" href="{{ path('app_equipements') }}">Voir le catalogue</a>
+                        {% elseif app.user %}
                             <a class="sr-btn sr-btn-primary" href="{{ path('app_equipements') }}">Réserver un équipement <i class="fas fa-arrow-right"></i></a>
                             <a class="sr-btn sr-btn-ghost" href="{{ path('app_mes_reservations') }}">Mes réservations</a>
                         {% else %}

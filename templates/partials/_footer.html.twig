@@ -24,7 +24,9 @@
                         <ul>
                             <li><a href="{{ path('app_home') }}">Accueil</a></li>
                             <li><a href="{{ path('app_equipements') }}">Nos équipements</a></li>
-                            {% if app.user %}
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li><a href="{{ path('app_admin_dashboard') }}">Tableau de bord</a></li>
+                            {% elseif app.user %}
                                 <li><a href="{{ path('app_mes_reservations') }}">Mes réservations</a></li>
                                 <li><a href="{{ path('app_compte') }}">Mon compte</a></li>
                             {% else %}

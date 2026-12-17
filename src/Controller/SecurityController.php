@@ -13,7 +13,7 @@ class SecurityController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
-            return $this->redirectToRoute('app_home');
+            return $this->redirectToRoute('app_apres_connexion');
         }
 
         // Erreur de connexion s'il y en a une + dernier email tapé
@@ -24,6 +24,20 @@ class SecurityController extends AbstractController
             'last_username' => $lastUsername,
             'error' => $error,
         ]);
+    }
+
+    /**
+     * Page appelée juste après une connexion réussie (default_target_path dans security.yaml) :
+     * l'admin va directement au tableau de bord, le client à l'accueil.
+     */
+    #[Route(path: '/apres-connexion', name: 'app_apres_connexion')]
+    public function apresConnexion(): Response
+    {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_admin_dashboard');
+        }
+
+        return $this->redirectToRoute('app_home');
     }
 
     #[Route(path: '/deconnexion', name: 'app_logout')]

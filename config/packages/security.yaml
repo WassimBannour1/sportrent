@@ -23,7 +23,7 @@ security:
                 login_path: app_login
                 check_path: app_login
                 enable_csrf: true            # jeton CSRF dans le formulaire de connexion
-                default_target_path: app_home
+                default_target_path: app_apres_connexion
 
             # Déconnexion protégée par un jeton CSRF (lien généré avec logout_path())
             logout:

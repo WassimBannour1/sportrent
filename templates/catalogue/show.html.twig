@@ -43,7 +43,10 @@
                     <div class="form-box sr-booking" data-prix="{{ equipement.prixParJour }}">
                         <h3><i class="fa fa-calendar-alt"></i> Réserver cet équipement</h3>
 
-                        {% if app.user %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <p class="mb-4">Vous êtes connecté en tant qu'administrateur : les réservations se font avec un compte client.</p>
+                            <a href="{{ path('app_admin_equipement_index') }}" class="sr-btn sr-btn-dark"><i class="fas fa-user-shield"></i> Gérer les équipements</a>
+                        {% elseif app.user %}
                             {{ form_start(form) }}
                                 {{ form_errors(form) }}
                                 <div class="row">

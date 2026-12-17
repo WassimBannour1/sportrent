@@ -65,6 +65,13 @@ final class CatalogueController extends AbstractController
         if ($form->isSubmitted()) {
             // Il faut être connecté pour réserver (sinon => page de connexion)
             $this->denyAccessUnlessGranted('ROLE_USER');
+
+            // L'administrateur gère le site : il ne réserve pas
+            if ($this->isGranted('ROLE_ADMIN')) {
+                $this->addFlash('warning', 'Un administrateur ne peut pas réserver. Utilisez un compte client.');
+
+                return $this->redirectToRoute('app_equipement_show', ['id' => $equipement->getId()]);
+            }
         }
 
         // 3. Formulaire envoyé + données valides (dates, jeton CSRF...)

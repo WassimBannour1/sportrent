@@ -18,6 +18,11 @@ final class CompteController extends AbstractController
     #[Route('/mon-compte', name: 'app_compte', methods: ['GET'])]
     public function compte(ReservationRepository $reservationRepository): Response
     {
+        // L'espace client n'est pas fait pour l'admin : il a son tableau de bord
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_admin_dashboard');
+        }
+
         $reservations = $reservationRepository->findByClient($this->getUser());
 
         return $this->render('compte/index.html.twig', [
@@ -29,6 +34,10 @@ final class CompteController extends AbstractController
     #[Route('/mes-reservations', name: 'app_mes_reservations', methods: ['GET'])]
     public function mesReservations(ReservationRepository $reservationRepository): Response
     {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_admin_dashboard');
+        }
+
         return $this->render('compte/reservations.html.twig', [
             // On récupère UNIQUEMENT les réservations du client connecté
             'reservations' => $reservationRepository->findByClient($this->getUser()),
