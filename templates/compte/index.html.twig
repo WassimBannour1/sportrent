@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block page_title %}{{ include('partials/_page_title.html.twig', {titre: 'Mon compte'}) }}{% endblock %}
+
+{% block body %}
+<section class="sr-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5 mb-4 reveal">
+                <div class="sr-profile">
+                    <div class="sr-profile-cover"></div>
+                    {# Initiales : première lettre du prénom et du nom #}
+                    <div class="sr-avatar">{{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}</div>
+                    <h3>{{ app.user.prenom }} {{ app.user.nom }}</h3>
+                    <span class="sr-role">{{ app.user.admin ? 'Administrateur' : 'Client' }}</span>
+
+                    <ul class="sr-info-list">
+                        <li><i class="fas fa-user"></i><div><span>Prénom et nom</span><strong>{{ app.user.prenom }} {{ app.user.nom }}</strong></div></li>
+                        <li><i class="fas fa-envelope"></i><div><span>Email</span><strong>{{ app.user.email }}</strong></div></li>
+                        <li><i class="fas fa-phone"></i><div><span>Téléphone</span><strong>{{ app.user.telephone }}</strong></div></li>
+                        <li><i class="fas fa-user-shield"></i><div><span>Type de compte</span><strong>{{ app.user.admin ? 'Administrateur' : 'Client' }}</strong></div></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-7 mb-4 reveal" style="--delai: 150ms">
+                <div class="form-box">
+                    <h3><i class="fa fa-calendar-alt"></i> Mes réservations ({{ nbReservations }})</h3>
+
+                    {% for reservation in dernieres %}
+                        <div class="sr-resa-item">
+                            {% if reservation.equipement.image %}
+                                <img src="{{ asset('uploads/equipements/' ~ reservation.equipement.image) }}" alt="{{ reservation.equipement.nom }}">
+                            {% else %}
+                                <img src="{{ asset('images/no-image.jpg') }}" alt="Pas d'image">
+                            {% endif %}
+                            <div>
+                                <strong>{{ reservation.equipement.nom }}</strong>
+                                <small>du {{ reservation.dateDebut|date('d/m/Y') }} au {{ reservation.dateFin|date('d/m/Y') }}</small>
+                            </div>
+                            <span class="statut statut-{{ reservation.statut }}">{{ reservation.statutLibelle }}</span>
+                        </div>
+                    {% else %}
+                        <div class="sr-empty mb-4">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h4>Aucune réservation</h4>
+                            <p>Vous n'avez encore aucune réservation.</p>
+                        </div>
+                    {% endfor %}
+
+                    <div class="sr-hero-actions mt-4">
+                        <a href="{{ path('app_mes_reservations') }}" class="sr-btn sr-btn-primary">Voir toutes mes réservations <i class="fas fa-arrow-right"></i></a>
+                        <a href="{{ path('app_equipements') }}" class="sr-btn sr-btn-outline">Nouvelle réservation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
