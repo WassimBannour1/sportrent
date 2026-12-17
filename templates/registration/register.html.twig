@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block page_title %}{{ include('partials/_page_title.html.twig', {titre: 'Inscription'}) }}{% endblock %}
+
+{% block body %}
+<section class="page-box">
+    <div class="container">
+        <div class="sr-auth-card reveal">
+            <div class="row no-gutters">
+                <div class="col-lg-4 sr-auth-side" style="background-image: url('{{ asset('images/sportrent/hero-3.jpg') }}')">
+                    <div>
+                        <span class="sr-eyebrow sr-eyebrow-light">Bienvenue</span>
+                        <h3>Rejoignez SportRent</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Inscription gratuite</li>
+                            <li><i class="fas fa-check"></i> Réservation en ligne</li>
+                            <li><i class="fas fa-check"></i> Espace client personnel</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="sr-auth-form">
+                        <h3>Créer un compte client</h3>
+                        <p class="sr-sub">Quelques informations et c'est parti.</p>
+
+                        {{ form_start(registrationForm) }}
+                            {{ form_errors(registrationForm) }}
+                            <div class="row">
+                                <div class="col-md-6">{{ form_row(registrationForm.prenom) }}</div>
+                                <div class="col-md-6">{{ form_row(registrationForm.nom) }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">{{ form_row(registrationForm.email) }}</div>
+                                <div class="col-md-6">{{ form_row(registrationForm.telephone) }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">{{ form_row(registrationForm.plainPassword.first) }}</div>
+                                <div class="col-md-6">{{ form_row(registrationForm.plainPassword.second) }}</div>
+                            </div>
+                            <p class="text-muted mb-4"><i class="fas fa-info-circle"></i> Au moins 8 caractères, avec au moins une lettre et un chiffre.</p>
+
+                            <button type="submit" class="sr-btn sr-btn-primary sr-btn-block">S'inscrire <i class="fas fa-arrow-right"></i></button>
+                        {{ form_end(registrationForm) }}
+
+                        <p class="sr-switch">Déjà inscrit ? <a href="{{ path('app_login') }}">Connectez-vous</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block page_title %}{{ include('partials/_page_title.html.twig', {titre: 'Connexion'}) }}{% endblock %}
+
+{% block body %}
+<section class="page-box">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10">
+                <div class="sr-auth-card reveal">
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 sr-auth-side" style="background-image: url('{{ asset('images/sportrent/auth.jpg') }}')">
+                            <div>
+                                <span class="sr-eyebrow sr-eyebrow-light">Bon retour !</span>
+                                <h3>Vos aventures vous attendent</h3>
+                                <ul>
+                                    <li><i class="fas fa-calendar-check"></i> Réservez en quelques clics</li>
+                                    <li><i class="fas fa-receipt"></i> Suivez vos réservations</li>
+                                    <li><i class="fas fa-undo"></i> Annulez si besoin</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <div class="sr-auth-form">
+                                <h3>Se connecter</h3>
+                                <p class="sr-sub">Entrez votre email et votre mot de passe.</p>
+
+                                {% if error %}
+                                    {# Message volontairement général : on ne dit pas si c'est l'email ou le mot de passe qui est faux #}
+                                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                                {% endif %}
+
+                                <form method="post" action="{{ path('app_login') }}">
+                                    <div class="form-group">
+                                        <label for="username">Email</label>
+                                        <div class="sr-input-icon">
+                                            <i class="fas fa-envelope"></i>
+                                            <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" placeholder="vous@exemple.tn" required autofocus>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password">Mot de passe</label>
+                                        <div class="sr-input-icon">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" placeholder="••••••••" required>
+                                        </div>
+                                    </div>
+
+                                    {# Jeton CSRF : prouve que le formulaire vient bien de notre site #}
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                                    <button class="sr-btn sr-btn-primary sr-btn-block mt-4" type="submit">Connexion <i class="fas fa-arrow-right"></i></button>
+                                </form>
+
+                                <p class="sr-switch">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscrivez-vous</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

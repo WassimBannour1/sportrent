@@ -1,11 +1,7 @@
-# Enable stateless CSRF protection for forms and logins/logouts
+# Protection CSRF classique (cours) : un jeton aleatoire est stocke en session
+# et ajoute dans chaque formulaire via un champ cache "_token".
 framework:
+    csrf_protection: true
     form:
         csrf_protection:
-            token_id: submit
-
-    csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+            enabled: true
