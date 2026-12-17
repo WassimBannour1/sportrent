@@ -1,0 +1,20 @@
+{# Page d'erreur générique (mode production) : aucun détail technique n'est montré à l'utilisateur #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Erreur{% endblock %}
+
+{% block body %}
+<section class="sr-error">
+    <span class="sr-blob" style="top: -100px; left: 10%;"></span>
+    <span class="sr-blob sr-blob-teal" style="bottom: -150px; right: 5%;"></span>
+    <div class="container">
+        <div class="sr-error-code">{{ status_code }}</div>
+        <h1>{% block message %}Oups, une erreur est survenue.{% endblock %}</h1>
+        <p>{% block detail %}Merci de réessayer plus tard.{% endblock %}</p>
+        <div class="sr-hero-actions">
+            <a class="sr-btn sr-btn-primary" href="{{ path('app_home') }}"><i class="fas fa-home"></i> Retour à l'accueil</a>
+            <a class="sr-btn sr-btn-outline" href="{{ path('app_equipements') }}">Voir les équipements</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
