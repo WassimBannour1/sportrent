@@ -1,0 +1,59 @@
+<!-- Start Footer -->
+<footer>
+    <div class="footer-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-md-12 mb-5 mb-lg-0">
+                    <div class="footer-widget">
+                        <a class="sr-logo sr-logo-light" href="{{ path('app_home') }}">
+                            <span class="sr-logo-icon"><i class="fas fa-bicycle"></i></span>
+                            <span class="sr-logo-text">Sport<span>Rent</span></span>
+                        </a>
+                        <p>SportRent loue du matériel sportif de qualité : vélos, kayaks, matériel de camping,
+                            raquettes... Réservez en ligne en quelques clics et récupérez votre équipement en agence.</p>
+                        <ul>
+                            <li><a href="#" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                            <li><a href="#" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                            <li><a href="#" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+                    <div class="footer-link">
+                        <h4>Liens</h4>
+                        <ul>
+                            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                            <li><a href="{{ path('app_equipements') }}">Nos équipements</a></li>
+                            {% if app.user %}
+                                <li><a href="{{ path('app_mes_reservations') }}">Mes réservations</a></li>
+                                <li><a href="{{ path('app_compte') }}">Mon compte</a></li>
+                            {% else %}
+                                <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                                <li><a href="{{ path('app_register') }}">Créer un compte</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-link-contact">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><p><i class="fas fa-map-marker-alt"></i>Avenue Habib Bourguiba, Tunis</p></li>
+                            <li><p><i class="fas fa-phone"></i><a href="tel:+21670000000">+216 70 000 000</a></p></li>
+                            <li><p><i class="fas fa-envelope"></i><a href="mailto:contact@sportrent.tn">contact@sportrent.tn</a></p></li>
+                            <li><p><i class="fas fa-clock"></i>Lun - Sam : 8h - 19h</p></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- End Footer -->
+
+<!-- Start copyright -->
+<div class="footer-copyright">
+    <p class="footer-company">Tous droits réservés &copy; {{ 'now'|date('Y') }} <a href="{{ path('app_home') }}">SportRent</a> - Template : ThewayShop
+        (<a href="https://html.design/">html design</a>)</p>
+</div>
+<!-- End copyright -->

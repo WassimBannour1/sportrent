@@ -1,0 +1,90 @@
+{% set route = app.request.attributes.get('_route') %}
+
+<!-- Start Main Top -->
+<div class="main-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <div class="text-slid-box">
+                    <div id="offer-box" class="carouselTicker">
+                        <ul class="offer-box">
+                            <li><i class="fas fa-bicycle"></i> Louez votre vélo dès 25 DT / jour</li>
+                            <li><i class="fas fa-swimmer"></i> Kayaks et paddles disponibles tout l'été</li>
+                            <li><i class="fas fa-tree"></i> Matériel de camping et randonnée</li>
+                            <li><i class="fas fa-table-tennis"></i> Raquettes de tennis et padel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                <div class="right-phone-box">
+                    <p>Appelez-nous : <a href="tel:+21670000000"> +216 70 000 000</a></p>
+                </div>
+                <div class="our-link">
+                    <ul>
+                        {% if app.user %}
+                            <li><a href="{{ path('app_compte') }}"><i class="fa fa-user"></i> {{ app.user.prenom }}</a></li>
+                            <li><a href="{{ logout_path() }}">Déconnexion</a></li>
+                        {% else %}
+                            <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                            <li><a href="{{ path('app_register') }}">Inscription</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Main Top -->
+
+<!-- Start Main Header -->
+<header class="main-header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-default bootsnav">
+        <div class="container">
+            <div class="navbar-header">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Menu">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand sr-logo" href="{{ path('app_home') }}">
+                    <span class="sr-logo-icon"><i class="fas fa-bicycle"></i></span>
+                    <span class="sr-logo-text">Sport<span>Rent</span></span>
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar-menu">
+                <ul class="nav navbar-nav ml-auto" data-in="fadeInDown" data-out="fadeOutUp">
+                    <li class="nav-item {{ route == 'app_home' ? 'active' }}"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
+                    <li class="nav-item {{ route starts with 'app_equipement' ? 'active' }}"><a class="nav-link" href="{{ path('app_equipements') }}">Équipements</a></li>
+                    {% if is_granted('ROLE_USER') %}
+                        <li class="nav-item {{ route == 'app_mes_reservations' ? 'active' }}"><a class="nav-link" href="{{ path('app_mes_reservations') }}">Mes réservations</a></li>
+                        <li class="nav-item {{ route == 'app_compte' ? 'active' }}"><a class="nav-link" href="{{ path('app_compte') }}">Mon compte</a></li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="attr-nav">
+                <ul>
+                    <li class="search"><a href="#"><i class="fa fa-search"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- End Main Header -->
+
+<!-- Start Top Search : formulaire GET vers la page de recherche -->
+<div class="top-search">
+    <div class="container">
+        <form action="{{ path('app_equipements') }}" method="get">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                <input type="text" name="q" class="form-control" placeholder="Rechercher un équipement..." maxlength="100">
+                <span class="input-group-addon close-search"><i class="fa fa-times"></i></span>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- End Top Search -->

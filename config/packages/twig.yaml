@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    # Les formulaires utilisent les classes Bootstrap 4 (comme la template)
+    form_themes: ['bootstrap_4_layout.html.twig']
 
 when@test:
     twig:

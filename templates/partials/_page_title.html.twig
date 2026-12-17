@@ -1,0 +1,18 @@
+{# Bandeau de titre des pages intérieures (classe "all-title-box" de la template) #}
+<div class="all-title-box">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2>{{ titre }}</h2>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                    <li class="breadcrumb-item active">{{ titre }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    {# Vague décorative en bas du bandeau #}
+    <svg class="sr-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0,48 C240,88 480,8 720,36 C960,64 1200,16 1440,44 L1440,80 L0,80 Z"></path>
+    </svg>
+</div>

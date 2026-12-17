@@ -1,17 +1,75 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <title>{% block title %}Accueil{% endblock %} | SportRent</title>
+    <meta name="description" content="SportRent - Location de matériel sportif">
+
+    <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+
+    {# Indique au CSS que le JavaScript est actif (utilisé pour les animations d'apparition) #}
+    <script>document.documentElement.classList.add('js');</script>
+
+    {% block stylesheets %}
+        {# CSS de la template (même ordre que index.html de la template) #}
+        <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+        {# Notre design par-dessus la template (couleurs, animations, cartes...) #}
+        <link rel="stylesheet" href="{{ asset('css/sportrent.css') }}">
+    {% endblock %}
+</head>
+
+<body>
+    {# Barre de progression de lecture (animée par js/sportrent.js) #}
+    <div class="sr-progress" id="sr-progress"></div>
+
+    {{ include('partials/_header.html.twig') }}
+
+    {% block page_title %}{% endblock %}
+
+    {# Messages flash (succès / erreur) #}
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="container mt-4">
+                <div class="alert alert-{{ type }} mb-0">{{ message }}</div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+
+    {{ include('partials/_footer.html.twig') }}
+
+    <a href="#" id="back-to-top" title="Haut de page" style="display: none;"><i class="fas fa-arrow-up"></i></a>
+
+    {% block javascripts %}
+        {# JS de la template #}
+        <script src="{{ asset('js/jquery-3.2.1.min.js') }}"></script>
+        <script src="{{ asset('js/popper.min.js') }}"></script>
+        <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+        <script src="{{ asset('js/jquery.superslides.min.js') }}"></script>
+        <script src="{{ asset('js/bootstrap-select.js') }}"></script>
+        <script src="{{ asset('js/inewsticker.js') }}"></script>
+        {# Corrigé : la template avait "js/bootsnav.js." (erreur 404) #}
+        <script src="{{ asset('js/bootsnav.js') }}"></script>
+        <script src="{{ asset('js/images-loded.min.js') }}"></script>
+        <script src="{{ asset('js/isotope.min.js') }}"></script>
+        <script src="{{ asset('js/owl.carousel.min.js') }}"></script>
+        <script src="{{ asset('js/baguetteBox.min.js') }}"></script>
+        <script src="{{ asset('js/form-validator.min.js') }}"></script>
+        <script src="{{ asset('js/contact-form-script.js') }}"></script>
+        {# Ajoutés : custom.js les utilise mais la template oubliait de les charger (erreurs console) #}
+        <script src="{{ asset('js/jquery-ui.js') }}"></script>
+        <script src="{{ asset('js/jquery.nicescroll.min.js') }}"></script>
+        <script src="{{ asset('js/custom.js') }}"></script>
+        {# Nos petites animations (apparition au défilement, compteurs...) #}
+        <script src="{{ asset('js/sportrent.js') }}"></script>
+    {% endblock %}
+</body>
 </html>
