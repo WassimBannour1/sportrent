@@ -4,26 +4,35 @@
 {% block page_heading %}Tableau de bord{% endblock %}
 
 {% block body %}
+    {# Bandeau de bienvenue + raccourcis #}
+    <div class="welcome">
+        <h2>Bonjour {{ app.user.prenom }} 👋</h2>
+        <p>Voici un résumé de l'activité de SportRent aujourd'hui, le {{ 'now'|date('d/m/Y') }}.</p>
+        <a class="btn btn-red" href="{{ path('app_admin_equipement_new') }}"><i class="fas fa-plus"></i> Nouvel équipement</a>
+        <a class="btn btn-glass" href="{{ path('app_admin_categorie_new') }}"><i class="fas fa-tags"></i> Nouvelle catégorie</a>
+        <a class="btn btn-glass" href="{{ path('app_admin_reservation_index') }}"><i class="fas fa-calendar-alt"></i> Gérer les réservations</a>
+    </div>
+
     {# 4 chiffres clés #}
     <div class="row">
         <div class="col-xl-3 col-md-6">
-            <div class="stat-card"><i class="fas fa-users bg-dark2"></i>
+            <div class="stat-card c-dark"><i class="fas fa-users bg-dark2"></i>
                 <div><div class="value">{{ nbClients }}</div><div class="label">Utilisateurs</div></div>
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="stat-card"><i class="fas fa-bicycle bg-red"></i>
+            <div class="stat-card c-red"><i class="fas fa-bicycle bg-red"></i>
                 <div><div class="value">{{ nbEquipements }}</div><div class="label">Équipements</div></div>
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="stat-card"><i class="fas fa-calendar-alt bg-orange"></i>
+            <div class="stat-card c-orange"><i class="fas fa-calendar-alt bg-orange"></i>
                 <div><div class="value">{{ nbReservations }}</div><div class="label">Réservations</div></div>
             </div>
         </div>
         <div class="col-xl-3 col-md-6">
-            <div class="stat-card"><i class="fas fa-money-bill-wave bg-green"></i>
-                <div><div class="value">{{ chiffreAffaires|number_format(2, ',', ' ') }}</div><div class="label">DT de chiffre d'affaires (confirmé)</div></div>
+            <div class="stat-card c-green"><i class="fas fa-money-bill-wave bg-green"></i>
+                <div><div class="value">{{ chiffreAffaires|number_format(2, ',', ' ') }} <small>DT</small></div><div class="label">Chiffre d'affaires (confirmé)</div></div>
             </div>
         </div>
     </div>
@@ -37,8 +46,11 @@
                     {% set libelles = {'en_attente': 'En attente', 'confirmee': 'Confirmée', 'annulee': 'Annulée'} %}
                     {% for statut, total in parStatut %}
                         {% set pourcent = nbReservations > 0 ? (total * 100 / nbReservations)|round : 0 %}
-                        <p class="mb-1"><span class="statut statut-{{ statut }}">{{ libelles[statut] }}</span> <strong class="float-right">{{ total }}</strong></p>
-                        <div class="progress mb-3"><div class="progress-bar" style="width: {{ pourcent }}%">{{ pourcent }}%</div></div>
+                        <div class="stat-line">
+                            <span class="statut statut-{{ statut }}">{{ libelles[statut] }}</span>
+                            <span><strong>{{ total }}</strong> <span class="pct">({{ pourcent }}%)</span></span>
+                        </div>
+                        <div class="progress mb-4"><div class="progress-bar" style="width: {{ pourcent }}%"></div></div>
                     {% endfor %}
                 </div>
             </div>
@@ -47,14 +59,17 @@
         {# Top équipements #}
         <div class="col-lg-4">
             <div class="card">
-                <div class="card-header"><i class="fas fa-star"></i> Équipements les plus réservés</div>
+                <div class="card-header"><i class="fas fa-star"></i> Les plus réservés</div>
                 <div class="card-body">
                     {% set max = topEquipements is not empty ? topEquipements|first.total : 1 %}
                     {% for ligne in topEquipements %}
-                        <p class="mb-1">{{ ligne.nom }} <strong class="float-right">{{ ligne.total }}</strong></p>
-                        <div class="progress mb-3"><div class="progress-bar bg-dark" style="width: {{ (ligne.total * 100 / max)|round }}%"></div></div>
+                        <div class="stat-line">
+                            <span><span class="rank {{ loop.first ? 'rank-1' }}">{{ loop.index }}</span>{{ ligne.nom }}</span>
+                            <strong>{{ ligne.total }}</strong>
+                        </div>
+                        <div class="progress mb-4"><div class="progress-bar bg-dark" style="width: {{ (ligne.total * 100 / max)|round }}%"></div></div>
                     {% else %}
-                        <p>Pas encore de réservation.</p>
+                        <p class="text-muted">Pas encore de réservation.</p>
                     {% endfor %}
                 </div>
             </div>
@@ -67,10 +82,13 @@
                 <div class="card-body">
                     {% for ligne in parCategorie %}
                         {% set pourcent = nbEquipements > 0 ? (ligne.total * 100 / nbEquipements)|round : 0 %}
-                        <p class="mb-1">{{ ligne.nom }} <strong class="float-right">{{ ligne.total }}</strong></p>
-                        <div class="progress mb-3"><div class="progress-bar bg-success" style="width: {{ pourcent }}%">{{ pourcent }}%</div></div>
+                        <div class="stat-line">
+                            <span>{{ ligne.nom }}</span>
+                            <span><strong>{{ ligne.total }}</strong> <span class="pct">({{ pourcent }}%)</span></span>
+                        </div>
+                        <div class="progress mb-4"><div class="progress-bar bg-success" style="width: {{ pourcent }}%"></div></div>
                     {% else %}
-                        <p>Aucune catégorie.</p>
+                        <p class="text-muted">Aucune catégorie.</p>
                     {% endfor %}
                 </div>
             </div>
@@ -80,17 +98,22 @@
     {# Dernières réservations #}
     <div class="card">
         <div class="card-header"><i class="fas fa-clock"></i> Dernières réservations
-            <a href="{{ path('app_admin_reservation_index') }}" class="float-right">Tout voir</a></div>
-        <div class="card-body p-0">
+            <a href="{{ path('app_admin_reservation_index') }}" class="ml-auto">Tout voir <i class="fas fa-arrow-right"></i></a></div>
+        <div class="table-responsive">
             <table class="table mb-0">
                 <thead><tr><th>Client</th><th>Équipement</th><th>Période</th><th>Total</th><th>Statut</th></tr></thead>
                 <tbody>
                 {% for r in dernieres %}
                     <tr>
-                        <td>{{ r.user }}</td>
+                        <td>
+                            <div class="client-cell">
+                                <span class="admin-avatar">{{ r.user.prenom|first|upper }}{{ r.user.nom|first|upper }}</span>
+                                {{ r.user }}
+                            </div>
+                        </td>
                         <td>{{ r.equipement.nom }}</td>
                         <td>{{ r.dateDebut|date('d/m/Y') }} → {{ r.dateFin|date('d/m/Y') }}</td>
-                        <td>{{ r.prixTotal|number_format(2, ',', ' ') }} DT</td>
+                        <td><strong>{{ r.prixTotal|number_format(2, ',', ' ') }} DT</strong></td>
                         <td><span class="statut statut-{{ r.statut }}">{{ r.statutLibelle }}</span></td>
                     </tr>
                 {% else %}

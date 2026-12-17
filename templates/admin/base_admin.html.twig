@@ -17,9 +17,10 @@
     <!-- Menu latéral -->
     <nav class="admin-sidebar">
         <a class="admin-brand" href="{{ path('app_admin_dashboard') }}">
-            <img src="{{ asset('images/logo-sportrent.png') }}" alt="SportRent">
-            <span>Administration</span>
+            <span class="admin-brand-icon"><i class="fas fa-bicycle"></i></span>
+            <span><strong>Sport<span>Rent</span></strong><small>Administration</small></span>
         </a>
+        <p class="menu-title">Gestion</p>
         <ul>
             <li class="{{ route == 'app_admin_dashboard' ? 'active' }}">
                 <a href="{{ path('app_admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
@@ -37,6 +38,7 @@
                 <a href="{{ path('app_admin_user_index') }}"><i class="fas fa-users"></i> Clients</a>
             </li>
             <li class="separator"></li>
+            <li class="menu-title">Raccourcis</li>
             <li><a href="{{ path('app_home') }}"><i class="fas fa-home"></i> Voir le site</a></li>
             <li><a href="{{ logout_path() }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
         </ul>
@@ -45,8 +47,15 @@
     <!-- Contenu -->
     <main class="admin-content">
         <div class="admin-topbar">
-            <h1>{% block page_heading %}{% endblock %}</h1>
-            <span><i class="fas fa-user"></i> {{ app.user.prenom }} {{ app.user.nom }}</span>
+            <div>
+                <small>Administration / {{ block('page_heading') }}</small>
+                <h1>{% block page_heading %}{% endblock %}</h1>
+            </div>
+            <div class="admin-user">
+                {# Initiales de l'administrateur connecté #}
+                <span class="admin-avatar">{{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}</span>
+                <div><strong>{{ app.user.prenom }} {{ app.user.nom }}</strong><span>Administrateur</span></div>
+            </div>
         </div>
 
         {% for type, messages in app.flashes %}
