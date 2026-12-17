@@ -1,0 +1,33 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Équipement{% endblock %}
+{% block page_heading %}Équipement : {{ equipement.nom }}{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            {% if equipement.image %}
+                <img class="img-fluid" src="{{ asset('uploads/equipements/' ~ equipement.image) }}" alt="{{ equipement.nom }}">
+            {% else %}
+                <img class="img-fluid" src="{{ asset('images/no-image.jpg') }}" alt="">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <table class="table">
+                <tbody>
+                    <tr><th style="width:180px">Id</th><td>{{ equipement.id }}</td></tr>
+                    <tr><th>Nom</th><td>{{ equipement.nom }}</td></tr>
+                    <tr><th>Catégorie</th><td>{{ equipement.categorie.nom }}</td></tr>
+                    <tr><th>Description</th><td>{{ equipement.description|nl2br }}</td></tr>
+                    <tr><th>Prix par jour</th><td>{{ equipement.prixParJour|number_format(2, ',', ' ') }} DT</td></tr>
+                    <tr><th>Disponible</th><td>{{ equipement.disponible ? 'Oui' : 'Non' }}</td></tr>
+                    <tr><th>Réservations</th><td>{{ equipement.reservations|length }}</td></tr>
+                </tbody>
+            </table>
+
+            <a class="btn btn-outline-dark" href="{{ path('app_admin_equipement_index') }}">&larr; Retour</a>
+            <a class="btn btn-red" href="{{ path('app_admin_equipement_edit', {'id': equipement.id}) }}"><i class="fas fa-edit"></i> Modifier</a>
+            <div class="float-right">{{ include('admin/equipement/_delete_form.html.twig') }}</div>
+        </div>
+    </div>
+{% endblock %}

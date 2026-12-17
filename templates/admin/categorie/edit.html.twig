@@ -1,0 +1,13 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Modifier la catégorie{% endblock %}
+{% block page_heading %}Modifier : {{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    {{ include('admin/categorie/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <div class="mt-3">
+        <a href="{{ path('app_admin_categorie_index') }}">&larr; Retour à la liste</a>
+        <div class="float-right">{{ include('admin/categorie/_delete_form.html.twig') }}</div>
+    </div>
+{% endblock %}

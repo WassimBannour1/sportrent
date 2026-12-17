@@ -1,0 +1,27 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Catégorie{% endblock %}
+{% block page_heading %}Catégorie : {{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    <table class="table">
+        <tbody>
+            <tr><th style="width:200px">Id</th><td>{{ categorie.id }}</td></tr>
+            <tr><th>Nom</th><td>{{ categorie.nom }}</td></tr>
+            <tr>
+                <th>Équipements</th>
+                <td>
+                    {% for equipement in categorie.equipements %}
+                        <a href="{{ path('app_admin_equipement_show', {'id': equipement.id}) }}">{{ equipement.nom }}</a>{{ not loop.last ? ', ' }}
+                    {% else %}
+                        Aucun
+                    {% endfor %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-outline-dark" href="{{ path('app_admin_categorie_index') }}">&larr; Retour</a>
+    <a class="btn btn-red" href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}"><i class="fas fa-edit"></i> Modifier</a>
+    <div class="float-right">{{ include('admin/categorie/_delete_form.html.twig') }}</div>
+{% endblock %}

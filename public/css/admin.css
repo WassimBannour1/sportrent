@@ -1,0 +1,62 @@
+/* Style simple du dashboard admin */
+body { background: #f4f6f9; font-family: Arial, sans-serif; font-size: 15px; }
+
+.admin-wrapper { display: flex; min-height: 100vh; }
+
+.admin-sidebar { width: 240px; background: #010101; flex-shrink: 0; }
+.admin-brand { display: block; background: #fff; padding: 10px 15px; text-align: center; color: #010101; }
+.admin-brand img { height: 45px; display: block; margin: 0 auto; }
+.admin-brand span { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+.admin-brand:hover { text-decoration: none; }
+.admin-sidebar ul { list-style: none; padding: 10px 0; margin: 0; }
+.admin-sidebar li a { display: block; padding: 12px 20px; color: #ccc; }
+.admin-sidebar li a i { width: 22px; }
+.admin-sidebar li a:hover, .admin-sidebar li.active a { background: #d33b33; color: #fff; text-decoration: none; }
+.admin-sidebar li.separator { border-top: 1px solid #333; margin: 10px 0; }
+
+.admin-content { flex: 1; padding: 25px 30px; overflow-x: auto; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.admin-topbar h1 { font-size: 24px; font-weight: 700; margin: 0; }
+
+.card { border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); margin-bottom: 25px; }
+.card-header { background: #fff; font-weight: 700; }
+
+/* Cartes de statistiques */
+.stat-card { background: #fff; padding: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); margin-bottom: 25px; display: flex; align-items: center; }
+.stat-card i { font-size: 32px; width: 60px; height: 60px; line-height: 60px; text-align: center; border-radius: 50%; color: #fff; margin-right: 15px; }
+.stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.stat-card .label { color: #888; font-size: 13px; text-transform: uppercase; }
+.bg-red { background: #d33b33; }
+.bg-dark2 { background: #010101; }
+.bg-green { background: #28a745; }
+.bg-orange { background: #f0ad4e; }
+
+.progress { height: 22px; }
+.progress-bar { background: #d33b33; }
+
+.table { background: #fff; }
+.table thead th { background: #010101; color: #fff; border: none; }
+.table td { vertical-align: middle; }
+.thumb { width: 60px; height: 60px; object-fit: cover; }
+
+.btn { border-radius: 0; }
+.btn-red { background: #d33b33; color: #fff; }
+.btn-red:hover { background: #010101; color: #fff; }
+
+.form-card { background: #fff; padding: 25px; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); max-width: 750px; }
+.form-card label { font-weight: 700; }
+
+.statut { padding: 3px 10px; color: #fff; font-size: 12px; font-weight: 700; }
+.statut-en_attente { background: #f0ad4e; }
+.statut-confirmee { background: #28a745; }
+.statut-annulee { background: #6c757d; }
+
+.actions form { display: inline; }
+
+@media (max-width: 768px) {
+    .admin-wrapper { flex-direction: column; }
+    .admin-sidebar { width: 100%; }
+}
+
+/* Bouton du champ d'upload en français */
+.custom-file-label::after { content: "Parcourir"; }

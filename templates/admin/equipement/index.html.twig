@@ -1,0 +1,51 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Équipements{% endblock %}
+{% block page_heading %}Équipements{% endblock %}
+
+{% block body %}
+    <p><a class="btn btn-red" href="{{ path('app_admin_equipement_new') }}"><i class="fas fa-plus"></i> Nouvel équipement</a></p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Prix / jour</th>
+                <th>Disponible</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for equipement in equipements %}
+            <tr>
+                <td>
+                    {% if equipement.image %}
+                        <img class="thumb" src="{{ asset('uploads/equipements/' ~ equipement.image) }}" alt="">
+                    {% else %}
+                        <img class="thumb" src="{{ asset('images/no-image.jpg') }}" alt="">
+                    {% endif %}
+                </td>
+                <td>{{ equipement.nom }}</td>
+                <td>{{ equipement.categorie.nom }}</td>
+                <td>{{ equipement.prixParJour|number_format(2, ',', ' ') }} DT</td>
+                <td>
+                    {% if equipement.disponible %}
+                        <span class="badge badge-success">Oui</span>
+                    {% else %}
+                        <span class="badge badge-secondary">Non</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a class="btn btn-sm btn-outline-dark" href="{{ path('app_admin_equipement_show', {'id': equipement.id}) }}"><i class="fas fa-eye"></i></a>
+                    <a class="btn btn-sm btn-outline-dark" href="{{ path('app_admin_equipement_edit', {'id': equipement.id}) }}"><i class="fas fa-edit"></i></a>
+                    {{ include('admin/equipement/_delete_form.html.twig') }}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="text-center">Aucun équipement.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

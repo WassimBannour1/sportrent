@@ -1,0 +1,17 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Modifier l'équipement{% endblock %}
+{% block page_heading %}Modifier : {{ equipement.nom }}{% endblock %}
+
+{% block body %}
+    {% if equipement.image %}
+        <p>Image actuelle :<br><img class="thumb" style="width:120px;height:120px" src="{{ asset('uploads/equipements/' ~ equipement.image) }}" alt=""></p>
+    {% endif %}
+
+    {{ include('admin/equipement/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <div class="mt-3">
+        <a href="{{ path('app_admin_equipement_index') }}">&larr; Retour à la liste</a>
+        <div class="float-right">{{ include('admin/equipement/_delete_form.html.twig') }}</div>
+    </div>
+{% endblock %}
