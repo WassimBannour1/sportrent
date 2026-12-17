@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ equipement.nom }}{% endblock %}
+
+{% block page_title %}{{ include('partials/_page_title.html.twig', {titre: equipement.nom}) }}{% endblock %}
+
+{% block body %}
+<section class="sr-page">
+    <div class="container">
+        <a class="sr-back" href="{{ path('app_equipements') }}"><i class="fas fa-arrow-left"></i> Retour au catalogue</a>
+
+        <div class="row">
+            <div class="col-lg-6 mb-5 reveal">
+                <div class="sr-detail-media">
+                    {% if equipement.image %}
+                        <img class="detail-img" src="{{ asset('uploads/equipements/' ~ equipement.image) }}" alt="{{ equipement.nom }}">
+                    {% else %}
+                        <img class="detail-img" src="{{ asset('images/no-image.jpg') }}" alt="Pas d'image">
+                    {% endif %}
+                    <span class="sr-chip">{{ equipement.categorie.nom }}</span>
+                    {% if equipement.disponible %}
+                        <span class="sr-detail-badge"><i class="fas fa-check-circle"></i> Disponible</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal" style="--delai: 150ms">
+                <div class="sr-detail">
+                    <a class="sr-eyebrow" href="{{ path('app_equipements', {categorie: equipement.categorie.id}) }}">{{ equipement.categorie.nom }}</a>
+                    <h1>{{ equipement.nom }}</h1>
+                    <p class="sr-detail-price"><strong>{{ equipement.prixParJour|number_format(2, ',', ' ') }}</strong> DT / jour</p>
+
+                    {# nl2br après l'échappement : les sauts de ligne sont gardés, le HTML reste neutralisé #}
+                    <p class="sr-detail-desc">{{ equipement.description|nl2br }}</p>
+
+                    <ul class="sr-detail-perks">
+                        <li><i class="fas fa-shield-alt"></i> Matériel contrôlé</li>
+                        <li><i class="fas fa-store"></i> Retrait en agence</li>
+                        <li><i class="fas fa-undo"></i> Annulation tant qu'en attente</li>
+                    </ul>
+
+                    {# data-prix : utilisé par js/sportrent.js pour afficher une estimation (aperçu seulement) #}
+                    <div class="form-box sr-booking" data-prix="{{ equipement.prixParJour }}">
+                        <h3><i class="fa fa-calendar-alt"></i> Réserver cet équipement</h3>
+
+                        {% if app.user %}
+                            {{ form_start(form) }}
+                                {{ form_errors(form) }}
+                                <div class="row">
+                                    <div class="col-md-6">{{ form_row(form.dateDebut) }}</div>
+                                    <div class="col-md-6">{{ form_row(form.dateFin) }}</div>
+                                </div>
+
+                                <div class="sr-estimation" hidden>
+                                    <i class="fas fa-receipt"></i>
+                                    <span>Estimation : <strong data-jours>0</strong> jour(s) × {{ equipement.prixParJour|number_format(2, ',', ' ') }} DT
+                                        = <strong data-total>0</strong> DT</span>
+                                </div>
+
+                                <p class="text-muted mb-3">Le prix total est calculé automatiquement (nombre de jours × prix par jour).</p>
+                                <button type="submit" class="sr-btn sr-btn-primary sr-btn-block">Confirmer la réservation <i class="fas fa-arrow-right"></i></button>
+                            {{ form_end(form) }}
+                        {% else %}
+                            <p class="mb-4">Vous devez être connecté pour réserver.</p>
+                            <div class="sr-hero-actions">
+                                <a href="{{ path('app_login') }}" class="sr-btn sr-btn-primary"><i class="fas fa-sign-in-alt"></i> Se connecter</a>
+                                <a href="{{ path('app_register') }}" class="sr-btn sr-btn-outline">Créer un compte</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

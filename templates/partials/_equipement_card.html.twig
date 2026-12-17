@@ -1,0 +1,31 @@
+{# Carte d'un équipement (utilisée sur l'accueil et dans le catalogue) #}
+<div class="col-lg-3 col-md-6 mb-4 reveal" style="--delai: {{ ((loop.index0 ?? 0) % 4) * 100 }}ms">
+    <article class="sr-card">
+        <a class="sr-card-img" href="{{ path('app_equipement_show', {id: equipement.id}) }}">
+            <span class="sr-chip">{{ equipement.categorie.nom }}</span>
+            {% if equipement.image %}
+                <img src="{{ asset('uploads/equipements/' ~ equipement.image) }}" alt="{{ equipement.nom }}" loading="lazy">
+            {% else %}
+                <img src="{{ asset('images/no-image.jpg') }}" alt="Pas d'image" loading="lazy">
+            {% endif %}
+            <span class="sr-card-quick"><i class="fas fa-eye"></i> Voir le détail</span>
+        </a>
+
+        <div class="sr-card-body">
+            <h4><a href="{{ path('app_equipement_show', {id: equipement.id}) }}">{{ equipement.nom }}</a></h4>
+            {# On coupe la description à 80 caractères pour garder des cartes de même taille #}
+            <p class="sr-card-desc">
+                {{ equipement.description|length > 80 ? equipement.description|slice(0, 80) ~ '…' : equipement.description }}
+            </p>
+            <div class="sr-card-foot">
+                <div class="sr-price">
+                    <strong>{{ equipement.prixParJour|number_format(2, ',', ' ') }}</strong> DT<br>
+                    <small>par jour</small>
+                </div>
+                <a class="sr-card-btn" href="{{ path('app_equipement_show', {id: equipement.id}) }}" title="Réserver">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </article>
+</div>

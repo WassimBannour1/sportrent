@@ -1,0 +1,304 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+    {# Image et icône de chaque catégorie (images statiques dans public/images/sportrent, pas en base de données) #}
+    {% set images_categories = {
+        'Vélos': 'cat-velos.jpg',
+        'Sports nautiques': 'cat-nautique.jpg',
+        'Camping & Randonnée': 'cat-camping.jpg',
+        'Sports de raquette et ballon': 'cat-raquette.jpg'
+    } %}
+    {% set icones_categories = {
+        'Vélos': 'fa-bicycle',
+        'Sports nautiques': 'fa-swimmer',
+        'Camping & Randonnée': 'fa-compass',
+        'Sports de raquette et ballon': 'fa-table-tennis'
+    } %}
+
+    <!-- Start Slider (slider "superslides" de la template) -->
+    <div id="slides-shop" class="cover-slides">
+        <ul class="slides-container">
+            <li class="text-left">
+                <img src="{{ asset('images/sportrent/hero-1.jpg') }}" alt="Kayak sur un lac de montagne">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="sr-hero-content">
+                                <span class="sr-eyebrow sr-eyebrow-light">Location de matériel sportif</span>
+                                <h1>Le sport,<br><span class="sr-grad-text">sans l'acheter.</span></h1>
+                                <p class="sr-hero-text">Vélos, kayaks, paddles, tentes, raquettes... Louez du matériel de qualité à la journée et partez à l'aventure.</p>
+                                <div class="sr-hero-actions">
+                                    <a class="sr-btn sr-btn-primary" href="{{ path('app_equipements') }}">Voir les équipements <i class="fas fa-arrow-right"></i></a>
+                                    {% if not app.user %}
+                                        <a class="sr-btn sr-btn-ghost" href="{{ path('app_register') }}">Créer un compte</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="text-left">
+                <img src="{{ asset('images/sportrent/hero-2.jpg') }}" alt="VTT au coucher du soleil">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="sr-hero-content">
+                                <span class="sr-eyebrow sr-eyebrow-light">Vélos &amp; VTT</span>
+                                <h1>Roulez plus loin,<br><span class="sr-grad-text">dès 25 DT / jour.</span></h1>
+                                <p class="sr-hero-text">VTT tout suspendu, vélo de route en carbone ou vélo électrique : choisissez votre monture pour le week-end.</p>
+                                <div class="sr-hero-actions">
+                                    <a class="sr-btn sr-btn-primary" href="{{ path('app_equipements') }}">Louer maintenant <i class="fas fa-arrow-right"></i></a>
+                                    <a class="sr-btn sr-btn-ghost" href="{{ path('app_equipements') }}">Tout le catalogue</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="text-left">
+                <img src="{{ asset('images/sportrent/hero-3.jpg') }}" alt="Tente de camping la nuit">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="sr-hero-content">
+                                <span class="sr-eyebrow sr-eyebrow-light">Réservation en ligne</span>
+                                <h1>Choisissez vos dates,<br><span class="sr-grad-text">on s'occupe du reste.</span></h1>
+                                <p class="sr-hero-text">Réservez en 2 minutes, récupérez votre matériel en agence, et profitez de vos sorties en toute tranquillité.</p>
+                                <div class="sr-hero-actions">
+                                    <a class="sr-btn sr-btn-primary" href="{{ path('app_equipements') }}">Réserver maintenant <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <div class="slides-navigation">
+            <a href="#" class="next"><i class="fa fa-angle-right" aria-hidden="true"></i></a>
+            <a href="#" class="prev"><i class="fa fa-angle-left" aria-hidden="true"></i></a>
+        </div>
+        <span class="sr-scroll-hint" aria-hidden="true"></span>
+    </div>
+    <!-- End Slider -->
+
+    <!-- Recherche rapide : simple formulaire GET vers le catalogue -->
+    <section class="sr-search-wrap">
+        <div class="container">
+            <form class="sr-search-card" method="get" action="{{ path('app_equipements') }}">
+                <div class="sr-search-field">
+                    <i class="fas fa-search"></i>
+                    <div>
+                        <label for="accueil-q">Quoi ?</label>
+                        <input id="accueil-q" type="text" name="q" placeholder="Vélo, kayak, tente..." maxlength="100">
+                    </div>
+                </div>
+                <div class="sr-search-field">
+                    <i class="fas fa-tags"></i>
+                    <div>
+                        <label for="accueil-categorie">Catégorie</label>
+                        <select id="accueil-categorie" name="categorie">
+                            <option value="">Toutes les catégories</option>
+                            {% for categorie in categories %}
+                                <option value="{{ categorie.id }}">{{ categorie.nom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="sr-search-field">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                        <label for="accueil-prix">Budget max / jour</label>
+                        <input id="accueil-prix" type="number" name="prixMax" min="1" step="1" placeholder="ex : 30 DT">
+                    </div>
+                </div>
+                <button type="submit" class="sr-btn sr-btn-primary"><i class="fas fa-search"></i> Rechercher</button>
+            </form>
+
+            <div class="sr-features">
+                <div class="sr-feature reveal">
+                    <i class="fas fa-shield-alt"></i>
+                    <div><strong>Matériel vérifié</strong><span>Contrôlé après chaque location</span></div>
+                </div>
+                <div class="sr-feature reveal" style="--delai: 100ms">
+                    <i class="fas fa-calendar-check"></i>
+                    <div><strong>Réservation en ligne</strong><span>Disponible 24h/24, 7j/7</span></div>
+                </div>
+                <div class="sr-feature reveal" style="--delai: 200ms">
+                    <i class="fas fa-undo"></i>
+                    <div><strong>Annulation simple</strong><span>Tant qu'elle est en attente</span></div>
+                </div>
+                <div class="sr-feature reveal" style="--delai: 300ms">
+                    <i class="fas fa-headset"></i>
+                    <div><strong>Conseils d'experts</strong><span>Une équipe de sportifs</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="sr-section">
+        <span class="sr-blob" style="top: -120px; right: -140px;"></span>
+        <div class="container">
+            <div class="sr-head text-center reveal">
+                <span class="sr-eyebrow">Nos univers</span>
+                <h2>Trouvez le matériel de <span class="sr-grad-text">votre sport</span></h2>
+                <p>Quatre univers, du matériel entretenu et prêt à partir avec vous.</p>
+            </div>
+            <div class="row">
+                {% for categorie in categories %}
+                    <div class="col-lg-3 col-6 mb-4 reveal" style="--delai: {{ loop.index0 * 100 }}ms">
+                        <a class="sr-cat" href="{{ path('app_equipements', {categorie: categorie.id}) }}">
+                            <img src="{{ asset('images/sportrent/' ~ (images_categories[categorie.nom] ?? 'cat-defaut.jpg')) }}" alt="{{ categorie.nom }}" loading="lazy">
+                            <span class="sr-cat-icon"><i class="fas {{ icones_categories[categorie.nom] ?? 'fa-medal' }}"></i></span>
+                            <span class="sr-cat-count">{{ categorie.equipements|length }} équipement(s)</span>
+                            <div class="sr-cat-body">
+                                <h3>{{ categorie.nom }}</h3>
+                                <span class="sr-cat-link">Découvrir <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center"><p>Aucune catégorie pour le moment.</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="sr-section sr-bg-white">
+        <span class="sr-blob sr-blob-teal" style="bottom: -160px; left: -160px;"></span>
+        <div class="container">
+            <div class="sr-head text-center reveal">
+                <span class="sr-eyebrow">Simple et rapide</span>
+                <h2>Louer en <span class="sr-grad-text">3 étapes</span></h2>
+                <p>Pas besoin d'acheter du matériel qui dort au garage.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4 reveal">
+                    <div class="sr-step">
+                        <span class="sr-step-num">01</span>
+                        <div class="sr-step-icon"><i class="fas fa-search"></i></div>
+                        <h3>Choisissez</h3>
+                        <p>Parcourez le catalogue et filtrez par catégorie, mot clé ou budget.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 reveal" style="--delai: 150ms">
+                    <div class="sr-step">
+                        <span class="sr-step-num">02</span>
+                        <div class="sr-step-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>Réservez vos dates</h3>
+                        <p>Indiquez le début et la fin : le prix total est calculé automatiquement.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 reveal" style="--delai: 300ms">
+                    <div class="sr-step">
+                        <span class="sr-step-num">03</span>
+                        <div class="sr-step-icon"><i class="fas fa-medal"></i></div>
+                        <h3>Profitez</h3>
+                        <p>Récupérez votre équipement en agence et partez à l'aventure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Derniers équipements -->
+    <section class="sr-section">
+        <div class="container">
+            <div class="sr-head sr-head-row reveal">
+                <div>
+                    <span class="sr-eyebrow">Nouveautés</span>
+                    <h2>Derniers <span class="sr-grad-text">équipements</span></h2>
+                    <p>Les dernières arrivées disponibles à la location.</p>
+                </div>
+                <a class="sr-btn sr-btn-dark" href="{{ path('app_equipements') }}">Tout voir <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="row">
+                {% for equipement in equipements %}
+                    {{ include('partials/_equipement_card.html.twig') }}
+                {% else %}
+                    <div class="col-12 text-center"><p>Aucun équipement disponible pour le moment.</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Bande qui défile -->
+    <div class="sr-marquee-wrap" aria-hidden="true">
+    <div class="sr-marquee">
+        <div class="sr-marquee-track">
+            {# Le texte est répété 2 fois pour que la boucle d'animation soit continue #}
+            {% for i in 1..2 %}
+                <span>Vélo</span><span>Kayak</span><span>Paddle</span><span>Camping</span>
+                <span>Randonnée</span><span>Tennis</span><span>Padel</span><span>Volley</span>
+            {% endfor %}
+        </div>
+    </div>
+    </div>
+
+    <!-- Pourquoi SportRent -->
+    <section class="sr-section">
+        <span class="sr-blob" style="top: 10%; left: -200px;"></span>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 pr-lg-5 reveal">
+                    <div class="sr-about-media">
+                        <img src="{{ asset('images/sportrent/about.jpg') }}" alt="Paddle sur un lac" loading="lazy">
+                        <div class="sr-float-card sr-float-1">
+                            <i class="fas fa-shield-alt"></i>
+                            <div><strong>Matériel vérifié</strong><span>après chaque location</span></div>
+                        </div>
+                        <div class="sr-float-card sr-float-2">
+                            <i class="fas fa-bolt"></i>
+                            <div><strong>Réservation</strong><span>en 2 minutes</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 sr-about-text reveal" style="--delai: 150ms">
+                    <span class="sr-eyebrow">Pourquoi SportRent ?</span>
+                    <h2>Plus de sport, <span class="sr-grad-text">moins de dépenses</span></h2>
+                    <p>Acheter un kayak ou un VTT pour quelques sorties par an coûte cher et prend de la place.
+                        Avec SportRent, vous louez seulement quand vous en avez besoin.</p>
+                    <ul class="sr-checklist">
+                        <li><i class="fas fa-check"></i> Du matériel récent, entretenu et désinfecté</li>
+                        <li><i class="fas fa-check"></i> Un prix clair : nombre de jours × prix par jour</li>
+                        <li><i class="fas fa-check"></i> Un espace client pour suivre vos réservations</li>
+                        <li><i class="fas fa-check"></i> Annulation possible tant que la réservation est en attente</li>
+                    </ul>
+                    <div class="sr-stats">
+                        <div class="sr-stat"><strong data-compteur="100" data-suffixe="%">100%</strong><span>réservation en ligne</span></div>
+                        <div class="sr-stat"><strong data-compteur="{{ categories|length }}">{{ categories|length }}</strong><span>univers sportifs</span></div>
+                        <div class="sr-stat"><strong data-compteur="24" data-suffixe="h/24">24h/24</strong><span>site disponible</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appel à l'action -->
+    <section class="sr-section pt-0">
+        <div class="container">
+            <div class="sr-cta-inner">
+                <div class="reveal">
+                    <span class="sr-eyebrow sr-eyebrow-light">C'est parti</span>
+                    <h2>Prêt pour votre prochaine <span class="sr-grad-text">aventure</span> ?</h2>
+                    <p>Créez votre compte gratuitement et réservez votre matériel en quelques clics.</p>
+                    <div class="sr-hero-actions">
+                        {% if app.user %}
+                            <a class="sr-btn sr-btn-primary" href="{{ path('app_equipements') }}">Réserver un équipement <i class="fas fa-arrow-right"></i></a>
+                            <a class="sr-btn sr-btn-ghost" href="{{ path('app_mes_reservations') }}">Mes réservations</a>
+                        {% else %}
+                            <a class="sr-btn sr-btn-primary" href="{{ path('app_register') }}">Créer mon compte <i class="fas fa-arrow-right"></i></a>
+                            <a class="sr-btn sr-btn-ghost" href="{{ path('app_equipements') }}">Voir le catalogue</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
